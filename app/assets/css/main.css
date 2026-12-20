@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/*
+ * Colores de marca de SIACO, extraídos de public/images/agencia_de_aduanas_siaco_sas_logo.jpg
+ *   naranja: #ee5d42  (figura del logo)
+ *   azul:    #2f74ad  (texto "SIACO")
+ * Las escalas 50–950 se generan a partir del color base (500).
+ * Uso en Tailwind: bg-brand-orange-500, text-brand-blue-700, border-brand-blue-200, etc.
+ */
+@theme {
+  --font-sans: "Raleway", ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme static {
+  --color-brand-orange-50: #fef2f0;
+  --color-brand-orange-100: #fce5e1;
+  --color-brand-orange-200: #facbc3;
+  --color-brand-orange-300: #f6a899;
+  --color-brand-orange-400: #f2816c;
+  --color-brand-orange-500: #ee5d42;
+  --color-brand-orange-600: #cd5039;
+  --color-brand-orange-700: #a7412e;
+  --color-brand-orange-800: #813224;
+  --color-brand-orange-900: #5a2319;
+  --color-brand-orange-950: #391610;
+
+  --color-brand-blue-50: #eef4f8;
+  --color-brand-blue-100: #dee9f2;
+  --color-brand-blue-200: #bcd3e5;
+  --color-brand-blue-300: #8fb4d3;
+  --color-brand-blue-400: #5d93bf;
+  --color-brand-blue-500: #2f74ad;
+  --color-brand-blue-600: #286495;
+  --color-brand-blue-700: #215179;
+  --color-brand-blue-800: #193f5d;
+  --color-brand-blue-900: #122c42;
+  --color-brand-blue-950: #0b1c2a;
+}
+
+/* ===== Animaciones al hacer scroll (v-reveal) ===== */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition:
+    opacity 0.8s ease var(--reveal-delay, 0ms),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== Inclinación 3D al pasar el cursor (v-tilt) ===== */
+.tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.reveal.tilt {
+  transition:
+    opacity 0.8s ease var(--reveal-delay, 0ms),
+    transform 0.35s ease-out,
+    box-shadow 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.tilt {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
