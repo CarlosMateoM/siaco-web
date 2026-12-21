@@ -53,22 +53,40 @@
       </article>
 
       <!-- Filtros -->
-      <div v-reveal class="mt-12 flex flex-wrap gap-3" role="tablist" aria-label="Filtrar publicaciones">
-        <button
-          v-for="opcion in filtros"
-          :key="opcion.valor"
-          type="button"
-          role="tab"
-          :aria-selected="filtro === opcion.valor"
-          class="rounded-full px-5 py-2 text-sm font-semibold transition"
-          :class="filtro === opcion.valor
-            ? 'bg-brand-blue-500 text-white'
-            : 'bg-white text-brand-blue-900/80 ring-1 ring-brand-blue-100 hover:ring-brand-blue-500'"
-          @click="seleccionarFiltro(opcion.valor)"
+      <div v-reveal class="mt-12">
+        <!-- Móvil: menú desplegable -->
+        <label for="filtro-informes" class="block text-xs font-bold uppercase tracking-wider text-brand-blue-900/60 sm:hidden">
+          Tipo de publicación
+        </label>
+        <select
+          id="filtro-informes"
+          :value="filtro"
+          class="mt-2 w-full rounded-xl border border-transparent bg-white px-4 py-3 text-base text-brand-blue-900 ring-1 ring-brand-blue-100 outline-none transition focus:ring-4 focus:ring-brand-blue-500/15 sm:hidden"
+          @change="alCambiarFiltro"
         >
-          {{ opcion.etiqueta }}
-          <span class="ml-1 opacity-60">{{ opcion.total }}</span>
-        </button>
+          <option v-for="opcion in filtros" :key="opcion.valor" :value="opcion.valor">
+            {{ opcion.etiqueta }} ({{ opcion.total }})
+          </option>
+        </select>
+
+        <!-- Escritorio: botones -->
+        <div class="hidden flex-wrap gap-3 sm:flex" role="tablist" aria-label="Filtrar publicaciones">
+          <button
+            v-for="opcion in filtros"
+            :key="opcion.valor"
+            type="button"
+            role="tab"
+            :aria-selected="filtro === opcion.valor"
+            class="rounded-full px-5 py-2 text-sm font-semibold transition"
+            :class="filtro === opcion.valor
+              ? 'bg-brand-blue-500 text-white'
+              : 'bg-white text-brand-blue-900/80 ring-1 ring-brand-blue-100 hover:ring-brand-blue-500'"
+            @click="seleccionarFiltro(opcion.valor)"
+          >
+            {{ opcion.etiqueta }}
+            <span class="ml-1 opacity-60">{{ opcion.total }}</span>
+          </button>
+        </div>
       </div>
 
       <!-- Tarjetas: solo las primeras tres; el resto se muestra con el botón -->
@@ -194,6 +212,11 @@ const visibles = computed(() => (mostrarTodos.value ? lista.value : lista.value.
 const seleccionarFiltro = (valor: 'todos' | Tipo) => {
   filtro.value = valor
   mostrarTodos.value = false
+}
+
+// Menú desplegable de móvil
+const alCambiarFiltro = (e: Event) => {
+  seleccionarFiltro((e.target as HTMLSelectElement).value as 'todos' | Tipo)
 }
 
 const documentoActivo = computed(() =>
