@@ -1,4 +1,7 @@
 {
+  "routes": [
+    { "route": "/", "rewrite": "/200.html" }
+  ],
   "navigationFallback": {
     "rewrite": "/200.html",
     "exclude": ["/_nuxt/*", "/images/*", "/informes/*", "/favicon.ico", "/robots.txt"]
