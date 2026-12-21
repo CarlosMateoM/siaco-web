@@ -18,12 +18,11 @@
           </p>
 
           <div class="flex shrink-0 items-center gap-2">
-            <!-- Útiles en celulares, donde el PDF dentro de la página no siempre se muestra -->
             <a
               :href="documento.archivo"
               target="_blank"
               rel="noopener"
-              class="hidden rounded-full border border-brand-blue-200 px-4 py-1.5 text-sm font-semibold text-brand-blue-500 transition hover:bg-brand-blue-50 sm:inline-block"
+              class="rounded-full border border-brand-blue-200 px-4 py-1.5 text-sm font-semibold text-brand-blue-500 transition hover:bg-brand-blue-50"
             >Abrir</a>
             <a
               :href="documento.archivo"
@@ -39,7 +38,21 @@
           </div>
         </div>
 
-        <iframe :src="documento.archivo" :title="documento.titulo" class="h-full w-full" />
+        <iframe v-if="!pantallaChica" :src="documento.archivo" :title="documento.titulo" class="h-full w-full" />
+        <!-- En celulares el navegador no muestra el PDF incrustado: se ofrece abrirlo en otra pestaña -->
+        <div v-else class="flex flex-1 flex-col items-center justify-center gap-5 p-8 text-center">
+          <p class="text-sm leading-relaxed text-brand-blue-900/70">
+            Este documento se abre mejor en una pestaña nueva de tu navegador.
+          </p>
+          <a
+            :href="documento.archivo"
+            target="_blank"
+            rel="noopener"
+            class="rounded-full bg-brand-blue-500 px-6 py-3 font-semibold text-white shadow-md transition hover:bg-brand-blue-700"
+          >
+            Abrir PDF
+          </a>
+        </div>
       </div>
     </div>
   </Transition>
@@ -67,7 +80,13 @@ watch(() => props.documento, (value) => {
   document.body.style.overflow = value ? 'hidden' : ''
 })
 
-onMounted(() => window.addEventListener('keydown', onKeydown))
+// Pantallas menores a sm (640px): no se incrusta el PDF
+const pantallaChica = ref(false)
+
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+  pantallaChica.value = window.matchMedia('(max-width: 639px)').matches
+})
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
   document.body.style.overflow = ''
