@@ -55,6 +55,8 @@ onMounted(async () => {
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18,
     attribution: '&copy; OpenStreetMap',
+    // OSM bloquea los tiles sin Referer; Azure envía Referrer-Policy: same-origin
+    referrerPolicy: 'strict-origin-when-cross-origin',
   }).addTo(mapa)
 
   props.sucursales.forEach((s) => {
